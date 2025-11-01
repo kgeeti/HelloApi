@@ -1,0 +1,8 @@
+{
+    "name": "HelloApi1-Front",
+    "version": "1.0.0",
+    "keywords": ["util", "functional", "server", "client", "browser"],
+    "author": "KGe",
+    "contributors": [],
+    "dependencies": {}
+}

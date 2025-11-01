@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h2 onclick="addCliente();">Add</h2>
+        <br><br>
+        <div id='formulario'>
+            <form id='formCadastro'>
+                <label for='nome'>Nome:</label>
+                <input type='text' id='nome' name='nome'>
+
+                <label for='fone'>Telefone:</label>
+                <input type='tel' id='fone' name='fone'>
+
+                <label for='email'>Email:</label>
+                <input type='email' id='email' name='email'>
+
+                <button type='button' onclick='enviarClick()'>Enviar</button>
+            </form>
+        </div>
+        <div id='container'>
+
+
+        </div>
+
+
+
+        <script>
+
+            fetch('http://localhost:8080/clientes')
+                    .then(res => {
+                        if (res.ok) {
+                            console.log('SUCESS');
+                            return res.json();
+                        } else {
+                            console.log('ERROR');
+                            throw new Error('Erro na requisição');
+                        }
+                    })
+                    .then(data => {
+                        console.log(data);
+                        showClientes(data);
+                    })
+                    .catch(error => {
+                        console.log(error)
+                    });
+
+
+            function showClientes(listaClientes) {
+                console.log(listaClientes);
+
+                listaClientes.forEach(function (item) {
+                    console.log(`Name: ${item.nome}, Fone: ${item.fone}`);
+
+                    var divElement = document.createElement("div");
+                    divElement.innerHTML = `<h1>${item.nome}</h1>`;
+                    divElement.innerHTML += `<p>Telefone: ${item.fone}</h1>`;
+                    divElement.innerHTML += `<p>Email: ${item.email}</h1>`;
+                    divElement.innerHTML += `<p>Data Nascimento: ${item.dataNascimento}</h1>`;
+
+                    document.getElementById("container").appendChild(divElement);
+
+
+                });
+            }
+
+            function enviarClick() {
+                // Captura os valores dos campos
+                const nome = document.getElementById('nome').value;
+                const fone = document.getElementById('fone').value;
+                const email = document.getElementById('email').value;
+
+                // Cria o objeto com os dados
+                const cliente = {
+                    nome: nome,
+                    fone: fone,
+                    email: email
+                };
+
+                // Envia via POST para o endpoint
+                fetch('http://localhost:8080/cliente', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(cliente)
+                })
+                        .then(res => {
+                            if (res.ok) {
+                                console.log('Cliente cadastrado com sucesso!');
+                                return res.json();
+                            } else {
+                                console.log('Erro ao cadastrar');
+                                throw new Error('Erro na requisição');
+                            }
+                        })
+                        .then(data => {
+                            console.log('Resposta do servidor:', data);
+                            alert('Cliente cadastrado com sucesso!');
+
+                            // Limpa o formulário
+                            document.getElementById('formCadastro').reset();
+                        })
+                        .catch(error => {
+                            console.error('Erro:', error);
+                            alert('Erro ao cadastrar cliente');
+                        });
+            }
+
+
+        </script>
+    </body>
+</html>
