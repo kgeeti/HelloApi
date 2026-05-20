@@ -1,12 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.eti.kge.helloapi1.api.controller;
 
 import br.eti.kge.helloapi1.domain.model.Cliente;
 import br.eti.kge.helloapi1.repositories.ClienteRepository;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +24,7 @@ public class ClienteController {
     @Autowired
     ClienteRepository clienteRepository;
     
-    @GetMapping("/clientes")
+    @GetMapping("/cliente")
     public ResponseEntity<List<Cliente>> listar() {
         
         List<Cliente> listaClientes = clienteRepository.findAll();
